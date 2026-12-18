@@ -10,10 +10,10 @@ screen = pygame.display.set_mode((640, 480))
 clock = pygame.time.Clock()
 running = True
 
-maze_grid = Grid(10,5)
-renderer = GridRenderer(maze_grid, cell_gap=10)
-phase: float = 0.0
+maze_grid = Grid(25,15)
+renderer = GridRenderer(maze_grid,cell_size=20,cell_gap=1, surface=screen)
 font = pygame.font.Font(None)
+
 while running:
 
     # poll for events
@@ -24,20 +24,15 @@ while running:
             running = False
 
     # fill the screen with a color to wipe away anything from last frame
-    screen.fill("gray")
-
-    phase = (phase + 0.05) % (2 * math.pi)
-    renderer.cell_size = (1 + .025 * math.cos(phase)) * 30
-
-
+    screen.fill("#eee8d5")
 
 
     fps = clock.get_fps()
     fps_text = font.render(f"FPS: {fps:.1f}", True, (0, 0, 0))
     screen.blit(fps_text, (10, screen.get_height() - 25))
 
-    renderer.draw(screen)
-
+    renderer.draw_nodes(screen)
+    renderer.draw_lines(screen)
 
 
 

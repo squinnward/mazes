@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-@dataclass
+@dataclass(eq=False)
 class Node:
     x_coord: int
     y_coord: int
@@ -17,18 +17,19 @@ class Grid:
         self.nodes: list[list[Node]] = [[Node(x,y) for x in range(width)] for y in range(height)]
         self.width = width
         self.height = height           
-        # Rework this bit, copilot is useless
-        # for y in range(len(self.nodes) - 1):
-        #     for x in range(len(self.nodes[0]) - 1):
+        
+        for y in range(len(self.nodes)):
+            for x in range(len(self.nodes[0])):
 
-        #         
-        #         self.nodes[y][x].neighbors[Node(x + 1,y)] = 1
-        #         self.nodes[y][x].neighbors[Node(x,y + 1)] = 1
+                if x + 1 < self.width:
+                    self.nodes[y][x].neighbors[self.nodes[y][x+1]] = 1
+                    self.nodes[y][x+1].neighbors[self.nodes[y][x]] = 1
+
+                if y + 1 < self.height:
+                    self.nodes[y][x].neighbors[self.nodes[y+1][x]] = 1
+                    self.nodes[y+1][x].neighbors[self.nodes[y][x]] = 1
 
     def display(self):
         for x in self.nodes:
             print([y for y in x])
 
-testgrid = Grid(10,5)
-
-testgrid.display()
